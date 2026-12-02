@@ -62,11 +62,11 @@ $('v').innerHTML=rows.filter(r=>r.m==M).map(r=>`<button class="opt" data-c="${r.
 $('v').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;V=rows.find(r=>r.c==b.dataset.c);[...$('v').children].forEach(x=>x.classList.toggle('on',x==b));show();$('res').scrollIntoView()};
 function calc(r,x){const ec=r.c.startsWith('EC');const jx=r.c=='ECR4AL100'?1100000:Math.ceil(r.ex*(1+HIKE)),jo=ec?0:Math.max(0,r.o-10000),je=ec?0:Math.max(0,r.e-10000);
 const dec=r.ex-r.o-(x?r.e:0),jan=jx-jo-(x?je:0)+(x?r.x:0);
-return{jx,jo,je,dec,jan,sv:jan-dec,items:[['Ex-showroom price hike',jx-r.ex],['Consumer offer reduced',r.o-jo]].concat(x?[['Exchange bonus reduced',r.e-je],['Old car value drops',r.x]]:[])}}
+return{jx,jo,je,dec,jan,sv:jan-dec,items:[['Tentative ex-showroom price hike',jx-r.ex],['Consumer offer reduced',r.o-jo]].concat(x?[['Exchange bonus reduced',r.e-je],['Old car value drops',r.x]]:[])}}
 function show(){const r=V,c=calc(r,X);$('res').style.display='block';
 $('res').innerHTML=`<div class="big"><p>${NM[M]} ${r.n.slice(M.length).trim()} · your savings if you buy today</p><div class="d" id="n">₹0</div><p>Every day of waiting costs you about <b>${fm(c.sv/31)}</b></p></div>
 <div class="tog"><button class="${X?'on':''}" onclick="X=true;show()">With old car exchange</button><button class="${X?'':'on'}" onclick="X=false;show()">Without exchange</button></div>
-<div class="cmp"><div class="col g"><h3>✅ Buy in December</h3><div class="p">${fm(c.dec)}</div><small>net price after offers</small>
+<div class="cmp"><div class="col g"><h3>✅ Buy in December</h3><div class="p">${fm(c.dec)}</div><small>net effective price</small>
 <div class="row"><span>Ex-showroom</span><b>${fm(r.ex)}</b></div><div class="row"><span>Consumer offer</span><b>-${fm(r.o)}</b></div>${X?`<div class="row"><span>Exchange bonus</span><b>-${fm(r.e)}</b></div>`:''}</div>
 <div class="col r"><h3>⚠️ Buy in January</h3><div class="p">${fm(c.jan)}</div><small>tentative net price</small>
 <div class="row"><span>Ex-showroom</span><b>${fm(c.jx)}</b></div><div class="row"><span>Consumer offer</span><b>-${fm(c.jo)}</b></div>${X?`<div class="row"><span>Exchange bonus</span><b>-${fm(c.je)}</b></div><div class="row"><span>Old car value drop</span><b>+${fm(r.x)}</b></div>`:''}</div></div>
