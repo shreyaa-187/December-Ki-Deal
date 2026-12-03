@@ -68,7 +68,7 @@ $('res').innerHTML=`<div class="big"><p>${NM[M]} ${r.n.slice(M.length).trim()} �
 <div class="tog"><button class="${X?'on':''}" onclick="X=true;show()">With old car exchange</button><button class="${X?'':'on'}" onclick="X=false;show()">Without exchange</button></div>
 <div class="cmp"><div class="col g"><h3>✅ Buy in December</h3><div class="p">${fm(c.dec)}</div><small>net effective price</small>
 <div class="row"><span>Ex-showroom</span><b>${fm(r.ex)}</b></div><div class="row"><span>Consumer offer</span><b>-${fm(r.o)}</b></div>${X?`<div class="row"><span>Exchange bonus</span><b>-${fm(r.e)}</b></div>`:''}</div>
-<div class="col r"><h3>⚠️ Buy in January</h3><div class="p">${fm(c.jan)}</div><small>tentative net price</small>
+<div class="col r"><h3>⚠️ Buy in January</h3><div class="p">${fm(c.jan)}</div><small>tentative net effective price</small>
 <div class="row"><span>Ex-showroom</span><b>${fm(c.jx)}</b></div><div class="row"><span>Consumer offer</span><b>-${fm(c.jo)}</b></div>${X?`<div class="row"><span>Exchange bonus</span><b>-${fm(c.je)}</b></div><div class="row"><span>Old car value drop</span><b>+${fm(r.x)}</b></div>`:''}</div></div>
 <div class="bk"><h3>Where your money goes if you wait</h3>${c.items.filter(i=>i[1]>0).map(i=>`<div class="bar"><span>${i[0]}<b>${fm(i[1])}</b></span><div style="width:0" data-w="${i[1]/c.sv*100}%"></div></div>`).join('')}</div>
 ${r.c.startsWith('EC')?'':''}<div class="warn">💡 With 100% on-road funding, bring your car home today without worrying about the down payment.</div>
