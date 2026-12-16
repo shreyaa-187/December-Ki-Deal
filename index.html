@@ -17,6 +17,12 @@ h1,h2,h3,.d{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.1;margin:0}
 #land .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:0}.go{margin-top:24px;background:#ffd43b;color:#1d1a3a;border:0;border-radius:999px;padding:14px 30px;font:800 20px 'Baloo 2',system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,#1b2a8a,#4c1d95);color:#fff;padding:8px 14px}.clock.sm{margin:0;gap:6px}.clock.sm b{font-size:15px;padding:3px 7px;min-width:46px}.clock.sm small{font-size:9px}
 .cap{margin-top:18px;font:600 14px Hind,system-ui,sans-serif;color:#fff}
+.tbl{display:grid;grid-template-columns:1.05fr 1fr 1fr;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.tbl>div{padding:10px 8px;border-bottom:1px dashed var(--line);font-size:13px;display:flex;flex-direction:column;justify-content:center}
+.tbl .th{font:800 14px 'Baloo 2',system-ui,sans-serif;color:#fff;border-bottom:0}.tbl .th.g{background:var(--ok);color:#fff}.tbl .th.r{background:var(--bad);color:#fff}
+:root:not([data-theme=light]) .tbl .th.r{color:#2a0505}:root:not([data-theme=light]) .tbl .th.g{color:#052e16}
+.tbl .lb{color:var(--mute)}.tbl .v{text-align:right;font-weight:600;white-space:nowrap;align-items:flex-end}
+.tbl .pv{font:800 clamp(18px,5.5vw,28px) 'Baloo 2',system-ui,sans-serif;text-align:right;align-items:flex-end}.tbl .pv.g{color:var(--ok)}.tbl .pv.r{color:var(--bad)}.tbl .pv small{font:400 11px Hind,system-ui,sans-serif}
 .step{margin-top:24px}.step h2{font-size:22px;margin-bottom:10px}.step h2 i{font-style:normal;background:var(--hot);color:#fff;border-radius:50%;display:inline-grid;place-items:center;width:28px;height:28px;font-size:15px;margin-right:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
@@ -65,15 +71,17 @@ const dec=r.ex-r.o-(x?r.e:0),jan=jx-jo-(x?je:0)+(x?r.x:0);
 return{jx,jo,je,dec,jan,sv:jan-dec,items:[['Tentative ex-showroom price hike',jx-r.ex],['Tentative consumer offer reduction',r.o-jo]].concat(x?[['Tentative exchange bonus reduction',r.e-je],['Tentative old car value drop',r.x]]:[])}}
 function dl(){const n=new Date();return Math.max(1,Math.ceil((new Date(n.getFullYear(),11,31,23,59,59)-n)/864e5))}
 function show(){const r=V,c=calc(r,X),k=dl();$('res').style.display='block';
-$('res').innerHTML=`<div class="big"><p>${NM[M]} ${r.n.slice(M.length).trim()} · your tentative savings if you buy today</p><div class="d" id="n">₹0</div><p>Every day of waiting could cost you about <b>${fm(c.sv/k)}</b> (tentative, ${k} day${k>1?'s':''} left)</p></div>
+$('res').innerHTML=`<div class="big"><p>${NM[M]} ${r.n.slice(M.length).trim()}<br>Buy today: your tentative savings up to</p><div class="d" id="n">₹0</div><p>Every day of waiting could cost you about <b>${fm(c.sv/k)}</b> (tentative, ${k} day${k>1?'s':''} left)</p></div>
 <div class="tog"><button class="${X?'on':''}" onclick="X=true;show()">With old car exchange</button><button class="${X?'':'on'}" onclick="X=false;show()">Without exchange</button></div>
-<div class="cmp"><div class="col g"><h3>✅ Buy in December</h3><div class="p">${fm(c.dec)}</div><small>net effective price</small>
-<div class="row"><span>Ex-showroom</span><b>${fm(r.ex)}</b></div><div class="row"><span>Consumer offer</span><b>-${fm(r.o)}</b></div>${X?`<div class="row"><span>Exchange bonus</span><b>-${fm(r.e)}</b></div>`:''}</div>
-<div class="col r"><h3>⚠️ Buy in January (tentative)</h3><div class="p">${fm(c.jan)}</div><small>tentative net effective price</small>
-<div class="row"><span>Tentative ex-showroom</span><b>${fm(c.jx)}</b></div><div class="row"><span>Tentative consumer offer</span><b>-${fm(c.jo)}</b></div>${X?`<div class="row"><span>Tentative exchange bonus</span><b>-${fm(c.je)}</b></div><div class="row"><span>Tentative old car value drop</span><b>+${fm(r.x)}</b></div>`:''}</div></div>
+<div class="tbl"><div class="th"></div><div class="th g">✅ Buy in December</div><div class="th r">⚠️ Buy in January (tentative)</div>
+<div class="lb">Net effective price</div><div class="pv g">${fm(c.dec)}</div><div class="pv r">${fm(c.jan)}<small>tentative</small></div>
+<div class="lb">Ex-showroom</div><div class="v">${fm(r.ex)}</div><div class="v">${fm(c.jx)}</div>
+<div class="lb">Consumer offer</div><div class="v">-${fm(r.o)}</div><div class="v">-${fm(c.jo)}</div>
+${X?`<div class="lb">Exchange bonus</div><div class="v">-${fm(r.e)}</div><div class="v">-${fm(c.je)}</div>
+<div class="lb">Old car value drop</div><div class="v">–</div><div class="v">+${fm(r.x)}</div>`:''}</div>
 <div class="bk"><h3>Where your money goes if you wait (tentative)</h3>${c.items.filter(i=>i[1]>0).map(i=>`<div class="bar"><span>${i[0]}<b>${fm(i[1])}</b></span><div style="width:0" data-w="${i[1]/c.sv*100}%"></div></div>`).join('')}</div>
 ${r.c.startsWith('EC')?'':''}<div class="warn">💡 With 100% on-road funding, bring your car home today without worrying about the down payment.</div>
-<a class="cta" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`December Ki Deal: ${NM[M]} ${r.n.slice(M.length).trim()}: buy today and save a tentative ${fm(c.sv)}! December ${fm(c.dec)} vs January ${fm(c.jan)} (tentative). Visit your Maruti Suzuki Arena dealer today.`)}">📲 Send to customer on WhatsApp</a>`;
+<a class="cta" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`December Ki Deal: ${NM[M]} ${r.n.slice(M.length).trim()}: buy today and save up to a tentative ${fm(c.sv)}! December ${fm(c.dec)} vs January ${fm(c.jan)} (tentative). Visit your Maruti Suzuki Arena dealer today.`)}">📲 Send to customer on WhatsApp</a>`;
 setTimeout(()=>document.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w),50);
 let t=0;const s=c.sv,iv=setInterval(()=>{t+=.04;if(t>=1){t=1;clearInterval(iv)}$('n').textContent=fm(s*(1-Math.pow(1-t,3)))},16)}
 $('why').innerHTML=[['1. Beat the price hike','Ex-showroom prices are expected to rise by about ₹30,000 on average in January.'],['2. Highest savings of the year','Consumer offers are at their peak in December and drop by up to ₹15,000 in January.'],['3. 100% on-road funding','Finance up to the full on-road price*, so you can drive home without a big down payment.'],['4. Highest exchange bonus of the year','The December exchange bonus is up to ₹15,000 higher than in January.'],['5. Best price for your existing car','Once the new year begins, your car is a year older. Get a better value for it today.']].map(x=>`<div><h3>${x[0]}</h3></div>`).join('');
